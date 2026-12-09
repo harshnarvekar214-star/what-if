@@ -1,339 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Counterfactual Timeline Explorer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen Saili | Royal Railway Court</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:#fff4d5;
+  background:radial-gradient(circle at top,#513b18,#130e09 65%);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;text-align:center
+}
+.card{
+  width:100%;max-width:650px;
+  padding:38px 25px;border:2px solid #d9ad4d;
+  border-radius:24px;
+  background:linear-gradient(145deg,#30200f,#17110c);
+  box-shadow:0 0 50px #d6a53a35
+}
+.crown{font-size:65px}
+h1{font-size:clamp(30px,7vw,48px);color:#f5ca69;margin:12px 0}
+.subtitle{color:#e5cfa2;line-height:1.7}
+.divider{height:1px;background:#987331;margin:25px 0}
+h2{font-size:24px;margin-bottom:18px}
+.buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+button{
+  border:1px solid #f4ca70;background:#d6a844;
+  color:#211507;padding:15px 25px;border-radius:12px;
+  font-size:17px;font-weight:bold;cursor:pointer;
+  transition:.2s
+}
+button:hover{transform:translateY(-4px);background:#ffe09a}
+#result{
+  display:none;margin-top:25px;padding:22px;
+  border:1px dashed #eac36d;border-radius:15px;
+  background:#ffffff0b;line-height:1.8
+}
+#result h2{color:#ffdb83}
+.small{font-size:12px;color:#bca77d;margin-top:25px}
+</style>
 </head>
-<body class="bg-stone-950 text-stone-100 min-h-screen font-sans selection:bg-amber-500/30">
+<body>
+<main class="card">
+  <div class="crown">👑</div>
+  <h1>Queen Saili Nigade</h1>
+  <p class="subtitle">
+    Sovereign Ruler of the Railway Kingdom<br>
+    Supreme Commander of Platforms & Trains
+  </p>
 
-  <!-- Top Bar -->
-  <header class="border-b border-stone-800 bg-stone-900/80 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap gap-3 justify-between items-center">
-      <div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-400">
-          Counterfactual Timeline Explorer
-        </h1>
-        <p id="scenarioSubtitle" class="text-xs text-stone-400"></p>
-      </div>
+  <div class="divider"></div>
 
-      <div class="flex items-center gap-2">
-        <select id="scenarioSelect" class="bg-stone-800 border border-stone-700 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-amber-500">
-          <option value="maritimeTrade">1707: Indian Ocean Trade Pact</option>
-          <option value="ironRail">1885: Continental Telegraph & Rail</option>
-        </select>
-        <button
-          onclick="resetScenario()"
-          class="bg-stone-800 hover:bg-stone-700 border border-stone-700 px-3 py-1.5 rounded-lg text-sm font-medium transition"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  </header>
+  <h2>🚆 Your Majesty, the royal train awaits!</h2>
+  <p class="subtitle">
+    The kingdom has presented two mysterious platforms.<br>
+    Which one shall Your Majesty choose?
+  </p>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+  <div class="divider"></div>
 
-    <!-- World State Meters -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-stone-900 border border-stone-800 rounded-xl p-4">
-        <div class="flex justify-between text-xs uppercase tracking-wider text-stone-400 mb-2">
-          <span>Regional Stability</span>
-          <span id="stabilityVal" class="font-bold text-emerald-400">50%</span>
-        </div>
-        <div class="h-2 bg-stone-800 rounded-full overflow-hidden">
-          <div id="stabilityBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 50%"></div>
-        </div>
-      </div>
+  <div class="buttons">
+    <button onclick="choose(1)">🚉 Platform 1</button>
+    <button onclick="choose(4)">🚉 Platform 4</button>
+  </div>
 
-      <div class="bg-stone-900 border border-stone-800 rounded-xl p-4">
-        <div class="flex justify-between text-xs uppercase tracking-wider text-stone-400 mb-2">
-          <span>Diplomatic Leverage</span>
-          <span id="influenceVal" class="font-bold text-amber-400">50%</span>
-        </div>
-        <div class="h-2 bg-stone-800 rounded-full overflow-hidden">
-          <div id="influenceBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 50%"></div>
-        </div>
-      </div>
+  <div id="result">
+    <div style="font-size:45px">✨👑✨</div>
+    <h2 id="verdict"></h2>
+    <p id="message"></p>
+    <button onclick="resetGame()" style="margin-top:15px">
+      Ask the Royal Court Again
+    </button>
+  </div>
 
-      <div class="bg-stone-900 border border-stone-800 rounded-xl p-4">
-        <div class="text-xs uppercase tracking-wider text-stone-400 mb-1">Active Bloc / Alliance</div>
-        <div id="allianceBadge" class="text-sm font-semibold text-sky-400 truncate">Unaligned Neutral</div>
-      </div>
-    </section>
+  <p class="small">
+    BY ORDER OF THE ROYAL RAILWAY COURT<br>
+    This is a fictional game. Check official station displays
+    and railway announcements for your actual platform.
+  </p>
+</main>
 
-    <!-- Divergence Trail (Breadcrumbs) -->
-    <section class="bg-stone-900/60 border border-stone-800/80 rounded-xl p-4">
-      <div class="text-xs uppercase tracking-wider text-stone-400 mb-2">Divergence Path</div>
-      <div id="trailContainer" class="flex flex-wrap items-center gap-2 text-xs"></div>
-    </section>
+<script>
+function choose(platform){
+  const result=document.getElementById("result");
+  const verdict=document.getElementById("verdict");
+  const message=document.getElementById("message");
 
-    <!-- Current Decision Node or Ending -->
-    <section id="nodeCard" class="bg-stone-900 border border-stone-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
-      <div class="space-y-2">
-        <span id="nodeEra" class="inline-block text-xs font-semibold uppercase tracking-widest px-2.5 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20"></span>
-        <h2 id="nodeTitle" class="text-2xl font-bold text-white"></h2>
-        <p id="nodeNarrative" class="text-stone-300 leading-relaxed text-base"></p>
-      </div>
+  result.style.display="block";
 
-      <div id="choicesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
-
-      <div id="endingBox" class="hidden border-t border-stone-800 pt-6 space-y-4">
-        <div class="p-4 rounded-xl bg-stone-950 border border-amber-500/30">
-          <div class="text-xs uppercase tracking-wider text-amber-400 font-semibold mb-1">Timeline Outcome</div>
-          <p id="endingSummary" class="text-stone-200 text-sm leading-relaxed"></p>
-        </div>
-        <button
-          onclick="resetScenario()"
-          class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold px-5 py-2.5 rounded-xl text-sm transition"
-        >
-          Explore Another Branch
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    const SCENARIOS = {
-      maritimeTrade: {
-        subtitle: "What if coastal powers formed a joint maritime security pact instead of competing piecemeal?",
-        start: "node_1",
-        initialState: { stability: 55, influence: 50, alliance: "Coastal Maritime Council" },
-        nodes: {
-          node_1: {
-            era: "1707 • Monsoon Dispatch",
-            title: "The Port Toll Dispute",
-            narrative: "A rival fleet demands exclusive anchorage rights at a major monsoon trade hub. Your envoys propose either a shared customs treaty with neighboring ports or fortifying the harbor batteries alone.",
-            choices: [
-              {
-                label: "Propose a Joint Port Treaty",
-                hint: "Builds regional trust; lowers immediate solo control",
-                effects: { stability: 15, influence: 10, alliance: "Malabar-Coromandel League" },
-                next: "node_2a"
-              },
-              {
-                label: "Fortify & Enforce Exclusive Tolls",
-                hint: "High short-term leverage; strains neighboring courts",
-                effects: { stability: -15, influence: 20, alliance: "Iron Harbor Hegemony" },
-                next: "node_2b"
-              }
-            ]
-          },
-          node_2a: {
-            era: "1712 • Naval Escort Accord",
-            title: "Pirates & Privateers in the Strait",
-            narrative: "Shared merchant convoys cut losses in half, but an inland empire asks your league to close sea lanes to a third party.",
-            choices: [
-              {
-                label: "Keep Sea Lanes Open to All Traders",
-                hint: "Protects trade volume; angers the inland court",
-                effects: { stability: 10, influence: 15, alliance: "Free Monsoon Consortium" },
-                next: "end_prosperity"
-              },
-              {
-                label: "Sign the Inland Embargo",
-                hint: "Gains overland backing; risks naval friction",
-                effects: { stability: -10, influence: 10, alliance: "Continental-Coastal Bloc" },
-                next: "end_fragile_peace"
-              }
-            ]
-          },
-          node_2b: {
-            era: "1711 • Harbor Standoff",
-            title: "Coalition at the Reefs",
-            narrative: "Two coastal rulers unite against your unilateral tolls and offer naval support to a distant rival power.",
-            choices: [
-              {
-                label: "Negotiate a Compromise Tariff",
-                hint: "Salvages stability at the cost of pride",
-                effects: { stability: 15, influence: -10, alliance: "Balanced Tariff Accord" },
-                next: "end_fragile_peace"
-              },
-              {
-                label: "Blockade the Rival Approaches",
-                hint: "Total dominance if held; high exhaustion risk",
-                effects: { stability: -25, influence: 20, alliance: "Fortress Archipelago" },
-                next: "end_overextended"
-              }
-            ]
-          }
-        },
-        endings: {
-          end_prosperity: "Open sea lanes and shared lighthouse/escort dues turn the coast into a neutral commercial hub for over a century, funding universities, shipyards, and archival cartography.",
-          end_fragile_peace: "A tense balance holds between sea and land powers: trade continues under seasonal truces, though every border dispute carries the threat of sudden embargo.",
-          end_overextended: "Your fortifications command the strait, but constant patrols drain the treasury—forcing a slow retreat from outer islands as rival routes emerge."
-        }
-      },
-
-      ironRail: {
-        subtitle: "What if telegraph lines and trunk railways linked interior provinces ahead of schedule?",
-        start: "r_1",
-        initialState: { stability: 50, influence: 50, alliance: "Trunk Line Commission" },
-        nodes: {
-          r_1: {
-            era: "1885 • Survey Corps",
-            title: "Routing the Mountain Pass",
-            narrative: "Engineers present two alignments: a cheaper valley line that skips two mid-sized towns, or a steeper mountain tunnel that connects every district capital.",
-            choices: [
-              {
-                label: "Build the Mountain Tunnel Link",
-                hint: "Higher upfront cost; unites regional capitals",
-                effects: { stability: 20, influence: 10, alliance: "United Highlands Grid" },
-                next: "r_2a"
-              },
-              {
-                label: "Fast-Track the Valley Express",
-                hint: "Rapid freight speed; bypassed towns grow restless",
-                effects: { stability: -15, influence: 20, alliance: "Express Freight Syndicate" },
-                next: "r_2b"
-              }
-            ]
-          },
-          r_2a: {
-            era: "1891 • Telegraph & Standard Time",
-            title: "The Unified Timetable",
-            narrative: "Synchronized clocks and telegraph dispatches speed grain and court dispatches across provinces. Local guilds ask for co-management of branch depots.",
-            choices: [
-              {
-                label: "Grant Local Depot Co-Management",
-                hint: "Deepens civic buy-in; slows central decrees",
-                effects: { stability: 15, influence: 5, alliance: "Civic Rail Federation" },
-                next: "end_rail_union"
-              },
-              {
-                label: "Keep Strict Central Command",
-                hint: "Fast administrative reach; local friction rises",
-                effects: { stability: -5, influence: 15, alliance: "Central Dispatch Directorate" },
-                next: "end_fragile_peace"
-              }
-            ]
-          },
-          r_2b: {
-            era: "1890 • Freight Strike",
-            title: "Tariffs on Grain & Timber",
-            narrative: "Bypassed towns build rival feeder roads and demand lower freight rates before harvest season.",
-            choices: [
-              {
-                label: "Cut Feeder Tariffs Immediately",
-                hint: "Calms unrest; trims railway surplus",
-                effects: { stability: 20, influence: -5, alliance: "Shared Corridor Pact" },
-                next: "end_rail_union"
-              },
-              {
-                label: "Hold Rates & Reroute Cargo",
-                hint: "Maximizes short-term revenue; high strike risk",
-                effects: { stability: -20, influence: 15, alliance: "Monopolistic Trunk" },
-                next: "end_overextended"
-              }
-            ]
-          }
-        },
-        endings: {
-          end_rail_union: "Predictable rail schedules and shared telegraph networks knit distant markets and courts together, turning seasonal isolation into year-round regional integration.",
-          end_fragile_peace: "Trains run on time, yet political tension rides every car—leaving alliances dependent on constant negotiation over fares and right-of-way.",
-          end_overextended: "High freight margins fund grand stations, but unresolved local grievances trigger strikes and line sabotage that stall expansion."
-        }
-      }
-    };
-
-    let currentScenarioKey = "maritimeTrade";
-    let currentNodeId = null;
-    let state = { stability: 50, influence: 50, alliance: "" };
-    let historyTrail = [];
-
-    function clamp(val) {
-      return Math.max(0, Math.min(100, val));
-    }
-
-    function resetScenario() {
-      const scenario = SCENARIOS[currentScenarioKey];
-      state = { ...scenario.initialState };
-      currentNodeId = scenario.start;
-      historyTrail = [{ title: "Origin", note: "Timeline diverges" }];
-      document.getElementById("scenarioSubtitle").textContent = scenario.subtitle;
-      render();
-    }
-
-    function selectChoice(choice) {
-      state.stability = clamp(state.stability + (choice.effects.stability || 0));
-      state.influence = clamp(state.influence + (choice.effects.influence || 0));
-      if (choice.effects.alliance) {
-        state.alliance = choice.effects.alliance;
-      }
-      historyTrail.push({ title: choice.label, note: choice.hint });
-      currentNodeId = choice.next;
-      render();
-    }
-
-    function render() {
-      const scenario = SCENARIOS[currentScenarioKey];
-
-      // Meters
-      document.getElementById("stabilityVal").textContent = `${state.stability}%`;
-      document.getElementById("stabilityBar").style.width = `${state.stability}%`;
-
-      document.getElementById("influenceVal").textContent = `${state.influence}%`;
-      document.getElementById("influenceBar").style.width = `${state.influence}%`;
-
-      document.getElementById("allianceBadge").textContent = state.alliance;
-
-      // Breadcrumbs
-      const trailEl = document.getElementById("trailContainer");
-      trailEl.innerHTML = "";
-      historyTrail.forEach((step, idx) => {
-        const badge = document.createElement("span");
-        badge.className = "px-2.5 py-1 rounded-md bg-stone-800 border border-stone-700 text-stone-200";
-        badge.textContent = `${idx + 1}. ${step.title}`;
-        trailEl.appendChild(badge);
-      });
-
-      const choicesEl = document.getElementById("choicesContainer");
-      const endingBox = document.getElementById("endingBox");
-      choicesEl.innerHTML = "";
-
-      // Check if currentNodeId is an ending
-      if (scenario.endings[currentNodeId]) {
-        document.getElementById("nodeEra").textContent = "Resolved Branch";
-        document.getElementById("nodeTitle").textContent = "Alternate History Outcome";
-        document.getElementById("nodeNarrative").textContent =
-          "Your sequence of decisions has locked in a distinct trajectory.";
-        document.getElementById("endingSummary").textContent = scenario.endings[currentNodeId];
-        choicesEl.classList.add("hidden");
-        endingBox.classList.remove("hidden");
-        return;
-      }
-
-      choicesEl.classList.remove("hidden");
-      endingBox.classList.add("hidden");
-
-      const node = scenario.nodes[currentNodeId];
-      document.getElementById("nodeEra").textContent = node.era;
-      document.getElementById("nodeTitle").textContent = node.title;
-      document.getElementById("nodeNarrative").textContent = node.narrative;
-
-      node.choices.forEach(choice => {
-        const btn = document.createElement("button");
-        btn.className = "text-left p-5 rounded-xl bg-stone-950 hover:bg-stone-800/90 border border-stone-800 hover:border-amber-500/50 transition group flex flex-col justify-between gap-2";
-        btn.innerHTML = `
-          <div>
-            <div class="font-semibold text-amber-300 group-hover:text-amber-200 text-base">${choice.label}</div>
-            <div class="text-xs text-stone-400 mt-1">${choice.hint}</div>
-          </div>
-          <div class="text-[11px] text-stone-500 pt-2">Click to branch &rarr;</div>
-        `;
-        btn.onclick = () => selectChoice(choice);
-        choicesEl.appendChild(btn);
-      });
-    }
-
-    document.getElementById("scenarioSelect").addEventListener("change", (e) => {
-      currentScenarioKey = e.target.value;
-      resetScenario();
-    });
-
-    resetScenario();
-  </script>
+  if(platform===1){
+    verdict.innerText="THE QUEEN HAS CHOSEN PLATFORM 1!";
+    message.innerText=
+      "A royal decision! The Royal Court applauds Your Majesty. 👑 "+
+      "But wait... confirm the real train platform before boarding!";
+  }else{
+    verdict.innerText="THE QUEEN HAS CHOSEN PLATFORM 4!";
+    message.innerText=
+      "Magnificent! Platform 4 has received a royal visitor! 🚆 "+
+      "The kingdom celebrates! Check the official display for the actual platform.";
+  }
+}
+function resetGame(){
+  document.getElementById("result").style.display="none";
+}
+</script>
 </body>
 </html>
